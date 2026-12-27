@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial; padding: 20px; background: #0f0f0f; color: white;">
+<h2>Ajouter un Trade</h2>
+<form method="POST" style="display:flex; flex-direction:column; gap:10px; max-width:400px;">
+    <input name="paire" placeholder="Paire ex: EUR/USD" required>
+    <select name="type_trade"><option>Achat</option><option>Vente</option></select>
+    <input name="entree" type="number" step="any" placeholder="Prix d'entrée" required>
+    <input name="sortie" type="number" step="any" placeholder="Prix de sortie" required>
+    <input name="montant" type="number" step="any" placeholder="Montant / Lot" required>
+    <select name="strategie"><option>Support/Resistance</option><option>Breakout</option><option>Scalping</option><option>Autre</option></select>
+    <select name="emotion"><option>Calme</option><option>FOMO</option><option>Peur</option><option>Revanche</option><option>Ennui</option></select>
+    <select name="respect_plan"><option>Oui</option><option>Non</option></select>
+    <input name="date" type="date" required>
+    <button style="background:#00c853; color:white; padding:10px;">Enregistrer</button>
+</form>
+<a href="/" style="color:white;">Retour</a>
+</body>
+</html>

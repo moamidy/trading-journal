@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Mon Trading Journal</title></head>
+<body style="font-family: Arial; padding: 20px; background: #0f0f0f; color: white;">
+    <h1>📓 Mon Trading Journal</h1>
+    <a href="/add" style="background: #00c853; color: white; padding: 10px; text-decoration: none;">+ Ajouter un Trade</a>
+    
+    <div style="display:flex; gap:20px; margin: 20px 0;">
+        <div style="background:#1e1e1e; padding:15px; border-radius:10px;">Total Gain: <b>{{ total_gain }} $</b></div>
+        <div style="background:#1e1e1e; padding:15px; border-radius:10px;">Win Rate: <b>{{ win_rate }}%</b></div>
+        <div style="background:#1e1e1e; padding:15px; border-radius:10px;">Total Trades: <b>{{ total }}</b></div>
+    </div>
+
+    <table border="1" cellpadding="10" style="width:100%; border-collapse: collapse;">
+        <tr><th>Date</th><th>Paire</th><th>Type</th><th>Entrée</th><th>Sortie</th><th>Stratégie</th><th>Émotion</th><th>Plan respecté ?</th><th>Action</th></tr>
+        {% for t in trades %}
+        <tr>
+            <td>{{ t['date'] }}</td>
+            <td>{{ t['paire'] }}</td>
+            <td>{{ t['type_trade'] }}</td>
+            <td>{{ t['entree'] }}</td>
+            <td>{{ t['sortie'] }}</td>
+            <td>{{ t['strategie'] }}</td>
+            <td>{{ t['emotion'] }}</td>
+            <td>{{ t['respect_plan'] }}</td>
+            <td><a href="/delete/{{ t ['id'] }}" style="color:red;">Supprimer</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
